@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article>
+<h1>{{ page.title | escape }}</h1>
+<p><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y-%m-%d" }}</time></p>
+{{ content }}
+</article>
+{%- if page.previous or page.next %}
+<hr>
+<nav>
+{%- if page.previous %}
+<p>上一篇：<a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }}</a></p>
+{%- endif %}
+{%- if page.next %}
+<p>下一篇：<a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }}</a></p>
+{%- endif %}
+</nav>
+{%- endif %}

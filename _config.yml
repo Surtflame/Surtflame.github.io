@@ -1,0 +1,18 @@
+# 博客名字。改这一行，全站都会跟着变。
+title: Long Gamma
+# 一句话介绍，显示在首页标题下面。留空就不显示。
+description: ""
+# 公开的联系邮箱。留空就不显示。
+email: surtflame@icloud.com
+
+url: https://surtflame.github.io
+lang: zh-CN
+
+permalink: /:year/:title.html
+future: true
+exclude: [README.md]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}
+  - scope: {path: "", type: drafts}
+    values: {layout: post}

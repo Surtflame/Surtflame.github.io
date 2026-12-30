@@ -1,0 +1,20 @@
+/* 颜色、链接、标题大小都交给浏览器默认值，这里只管行宽、行距和窄屏。 */
+:root { color-scheme: light dark; }
+body {
+  max-width: 36em;
+  margin: 2.5em auto;
+  padding: 0 1em;
+  font: 18px/1.8 "Times New Roman", Times, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.35; }
+hr { margin: 2em 0; }
+img { max-width: 100%; height: auto; }
+pre { overflow-x: auto; line-height: 1.5; }
+pre, code { font-family: Menlo, Consolas, "Courier New", monospace; font-size: 15px; }
+blockquote { margin: 1em 0; padding-left: 1em; border-left: 3px solid; }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { border: 1px solid; padding: .2em .6em; }
+.posts { list-style: none; padding: 0; }
+.posts li { margin: .4em 0; }
+.posts time { margin-right: .6em; font-variant-numeric: tabular-nums; }

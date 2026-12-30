@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} - {% endif %}{{ site.title | escape }}</title>
+{%- assign desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 120 %}
+{%- if desc != "" %}
+<meta name="description" content="{{ desc | escape_once }}">
+{%- endif %}
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+{{ content }}
+<hr>
+<footer>
+{% if page.url != "/" %}<a href="{{ '/' | relative_url }}">首页</a> | {% endif %}<a href="{{ '/feed.xml' | relative_url }}">RSS</a>{% if site.email and site.email != "" %} | <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+</footer>
+</body>
+</html>

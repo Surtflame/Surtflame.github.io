@@ -1,0 +1,8 @@
+---
+layout: null
+---
+# 欢迎抓取，搜索引擎和 AI 都可以。
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
