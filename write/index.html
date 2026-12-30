@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>写作 - Surtflame</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+
+<div id="list" class="page" hidden>
+  <header class="top"><a href="/"><img src="/favicon.svg" alt="" width="22" height="22">Surtflame</a></header>
+  <main>
+    <div class="head"><h1>写作</h1><button id="new" class="main-btn">写新文章</button></div>
+    <section><h2>草稿</h2><p class="hint">只存在这台设备的这个浏览器里，发布前别人看不到。</p><ul id="drafts"></ul></section>
+    <section><h2>已发布</h2><div id="published"></div></section>
+  </main>
+  <footer><button id="account" class="link"></button></footer>
+</div>
+
+<div id="edit" hidden>
+  <div class="bar">
+    <div class="row">
+      <button id="back" class="quiet">‹ 所有文章</button>
+      <span id="status" role="status"></span>
+      <button id="publish" class="main-btn">发布</button>
+    </div>
+    <div id="tools" class="tools" role="toolbar" aria-label="格式"></div>
+    <form id="linkbar" class="linkbar" hidden>
+      <input id="linkurl" type="text" inputmode="url" autocomplete="off" placeholder="粘贴网址" aria-label="链接网址">
+      <button class="quiet">确定</button>
+      <button id="unlink" type="button" class="quiet">去掉链接</button>
+    </form>
+  </div>
+  <div class="paper">
+    <p id="notice" class="notice" hidden></p>
+    <textarea id="title" class="title" rows="1" placeholder="标题" aria-label="标题"></textarea>
+    <div id="body"></div>
+  </div>
+  <input id="file" type="file" accept="image/*" multiple hidden>
+</div>
+
+<dialog id="connect" aria-labelledby="connect-h">
+  <form method="dialog">
+    <h2 id="connect-h">连接 GitHub</h2>
+    <p>只需要做一次。你会生成一把钥匙，它只能修改博客这一个仓库。</p>
+    <ol>
+      <li><a id="mint" target="_blank" rel="noopener">打开 GitHub 的生成页面</a>，名称和权限已经填好。</li>
+      <li>在 Repository access 里选 <b>Only select repositories</b>，再选中 <b>Surtflame.github.io</b>。</li>
+      <li>点最下面的 <b>Generate token</b>，复制生成的那串字符，贴到这里。</li>
+    </ol>
+    <input id="key" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="钥匙">
+    <p class="hint">钥匙保存在这个浏览器里。别在公用电脑上连接。一年后到期，到时重新生成一把。</p>
+    <p class="error" role="alert"></p>
+    <div class="actions"><button value="cancel" class="quiet" formnovalidate>取消</button><button id="key-ok" type="button" class="main-btn">连接</button></div>
+  </form>
+</dialog>
+
+<dialog id="confirm" aria-labelledby="confirm-h">
+  <form method="dialog">
+    <h2 id="confirm-h"></h2>
+    <p id="confirm-text"></p>
+    <div id="fields">
+      <label>日期<input id="date" type="date" required></label>
+      <label>网址<span class="slug"><span id="prefix"></span><input id="slug" type="text" autocapitalize="off" autocomplete="off" spellcheck="false"><span>.html</span></span></label>
+      <p class="hint">网址用英文字母、数字和连字符，发布后就不能改了。</p>
+    </div>
+    <p class="error" role="alert"></p>
+    <div class="actions"><button value="cancel" class="quiet" formnovalidate>取消</button><button id="confirm-ok" type="button" class="main-btn"></button></div>
+  </form>
+</dialog>
+
+<script src="editor.js"></script>
+</body>
+</html>

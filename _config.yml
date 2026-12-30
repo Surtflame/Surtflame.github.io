@@ -1,5 +1,5 @@
 # 博客名字。改这一行，全站都会跟着变。
-title: Long Gamma
+title: Surtflame
 # 一句话介绍，显示在首页标题下面。留空就不显示。
 description: ""
 # 公开的联系邮箱。留空就不显示。
@@ -16,3 +16,8 @@ defaults:
     values: {layout: post}
   - scope: {path: "", type: drafts}
     values: {layout: post}
+
+# 直引号、省略号、连字符保持原样。默认的英文规则会把中文旁边的引号方向弄反。
+kramdown:
+  smart_quotes: "apos,apos,quot,quot"
+  typographic_symbols: {hellip: "...", mdash: "---", ndash: "--", laquo: "<<", raquo: ">>", laquo_space: "<< ", raquo_space: " >>"}

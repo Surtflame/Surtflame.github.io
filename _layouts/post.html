@@ -2,18 +2,19 @@
 layout: default
 ---
 <article>
-<h1>{{ page.title | escape }}</h1>
-<p><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y-%m-%d" }}</time></p>
+<h1 class="title">{{ page.title | escape }}</h1>
+<p class="date"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</time></p>
+<div class="prose">
 {{ content }}
+</div>
 </article>
 {%- if page.previous or page.next %}
-<hr>
-<nav>
+<nav class="more">
 {%- if page.previous %}
-<p>上一篇：<a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }}</a></p>
+<a href="{{ page.previous.url | relative_url }}"><small>上一篇</small>{{ page.previous.title | escape }}</a>
 {%- endif %}
 {%- if page.next %}
-<p>下一篇：<a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }}</a></p>
+<a class="next" href="{{ page.next.url | relative_url }}"><small>下一篇</small>{{ page.next.title | escape }}</a>
 {%- endif %}
 </nav>
 {%- endif %}
